@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>蓝屏</title>
+    <style>
+        body {
+            width: 1920px;
+            height: 1080px;
+            background-color: #0080ff;
+        }
+        .text1 {
+            position: absolute;
+            font-size: 120px;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #FFFFFF;
+            top: -60px;
+            left: 36px;
+        }
+        .text2 {
+             position: absolute;
+             font-size: 24px;
+             font-family: "Microsoft YaHei", Arial, sans-serif;
+             color: #FFFFFF;
+             top: 216px;
+             left: 36px;
+        }
+        .text3 {
+            position: absolute;
+            font-size: 24px;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #FFFFFF;
+            top: 252px;
+            left: 36px;
+        }
+        .text4 {
+            position: absolute;
+            font-size: 27px;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #FFFFFF;
+            top: 288px;
+            left: 36px;
+        }
+        .ewm {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            top: 360px;
+            left: 36px;
+        }
+        .text5 {
+            position: absolute;
+            font-size: 14px;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #FFFFFF;
+            top: 372px;
+            left: 192px;
+        }
+        .text6 {
+            position: absolute;
+            font-size: 12px;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #FFFFFF;
+            top: 420px;
+            left: 192px;
+        }
+        .text7 {
+            position: absolute;
+            font-size: 12px;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #FFFFFF;
+            top: 450px;
+            left: 192px;
+        }
+    </style>
+</head>
+<body>
+<p class="text1" id="mytext1">:(</p>
+<p class="text2" id="mytext2">你的设备遇到问题，需要重启</p>
+<p class="text3" id="mytext3">我们只收集某些错误信息，然后你可以重新启动</p>
+<p class="text4" id="mytext4">0% 完成</p>
+<p class="ewm" id="lpewm"><img src="blueewm.png" alt="a"></p>
+<p class="text5" id="mytext5">有关此问题的详细信息和可能的解决方法，请访问https://windows.com/stopcode</p>
+<p class="text6" id="mytext6">如果致电支持人员，请向他们提供以下信息:</p>
+<p class="text7" id="mytext7">终止代码:NI_MEIYOU_SANLIAN
+</body>
+<script>
+    let finish = 0;
+    function updatefinish(){
+        if (finish <= 100) {
+            document.getElementById("mytext4").innerHTML = String(finish) + "% 完成";
+            finish += 20;
+        }
+    }
+
+    setInterval(updatefinish,2000);
+
+    updatefinish();
+</script>
+</html>
